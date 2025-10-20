@@ -1,0 +1,22 @@
+groups:
+- name: general
+  rules:
+  - alert: InstanceDown
+    expr: up == 0
+    for: 2m
+    labels:
+      severity: critical
+      team: platform
+    annotations:
+      summary: Instance is down
+      description: Target {{ $labels.instance }} of job {{ $labels.job }} has been down for 2 minutes.
+
+  - alert: HighCPULoad
+    expr: 100 - avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[5m]) * 100) > 85
+    for: 10m
+    labels:
+      severity: warning
+      team: platform
+    annotations:
+      summary: High CPU load
+      description: Instance {{ $labels.instance }} CPU load is above 85 percent for 10 minutes.

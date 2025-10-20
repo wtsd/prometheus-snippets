@@ -1,0 +1,17 @@
+route:
+  receiver: dev-null
+  routes:
+    - matchers:
+        - severity="critical"
+      receiver: pager
+    - matchers:
+        - severity="warning"
+      receiver: slack
+receivers:
+  - name: dev-null
+  - name: pager
+    webhook_configs:
+      - url: http://example.com/pager # replace
+  - name: slack
+    webhook_configs:
+      - url: http://example.com/slack # replace

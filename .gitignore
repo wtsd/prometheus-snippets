@@ -1,0 +1,14 @@
+# Python and general
+__pycache__/
+*.pyc
+*.pyo
+
+# Node/Grafana temp
+grafana-*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
